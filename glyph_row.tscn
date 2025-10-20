@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://di8smpib70f5b"]
+
+[ext_resource type="Script" uid="uid://cwr8gnxusm6w0" path="res://glyph_row.gd" id="1_sbxgx"]
+
+[node name="GlyphRow" type="HBoxContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_sbxgx")
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ImbueButton" type="Button" parent="."]
+layout_mode = 2
+text = "Imbue"

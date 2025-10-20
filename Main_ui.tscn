@@ -1,0 +1,220 @@
+[gd_scene load_steps=2 format=3 uid="uid://drqom3l7rfnon"]
+
+[ext_resource type="Script" uid="uid://djq8v7m0tyqew" path="res://main_ui.gd" id="1_fbrgn"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fbrgn")
+
+[node name="ColumnsContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftColumn" type="VBoxContainer" parent="ColumnsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="ResourceScroll" type="ScrollContainer" parent="ColumnsContainer/LeftColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ResourceList" type="VBoxContainer" parent="ColumnsContainer/LeftColumn/ResourceScroll"]
+layout_mode = 2
+
+[node name="ManaLabel" type="Label" parent="ColumnsContainer/LeftColumn/ResourceScroll/ResourceList"]
+layout_mode = 2
+text = "Mana: 0"
+
+[node name="EssenceLabel" type="Label" parent="ColumnsContainer/LeftColumn/ResourceScroll/ResourceList"]
+layout_mode = 2
+
+[node name="ForgottenLoreLabel" type="Label" parent="ColumnsContainer/LeftColumn/ResourceScroll/ResourceList"]
+layout_mode = 2
+
+[node name="IngotLabel" type="Label" parent="ColumnsContainer/LeftColumn/ResourceScroll/ResourceList"]
+layout_mode = 2
+
+[node name="StoredKnowledgeLabel" type="Label" parent="ColumnsContainer/LeftColumn/ResourceScroll/ResourceList"]
+layout_mode = 2
+
+[node name="CenterColumn" type="VBoxContainer" parent="ColumnsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="TabContainer" type="TabContainer" parent="ColumnsContainer/CenterColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 0
+tab_alignment = 1
+current_tab = 7
+
+[node name="Gather" type="VBoxContainer" parent="ColumnsContainer/CenterColumn/TabContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+metadata/_tab_index = 0
+
+[node name="GatherScroll" type="ScrollContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Gather"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GatherGrid" type="GridContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Gather/GatherScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TapSourceButton" type="Button" parent="ColumnsContainer/CenterColumn/TabContainer/Gather/GatherScroll/GatherGrid"]
+visible = false
+layout_mode = 2
+text = "Gather Mana"
+
+[node name="ImproveFlowButton" type="Button" parent="ColumnsContainer/CenterColumn/TabContainer/Gather/GatherScroll/GatherGrid"]
+visible = false
+layout_mode = 2
+text = "Improve Flow"
+
+[node name="Buildings" type="VBoxContainer" parent="ColumnsContainer/CenterColumn/TabContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Buildings"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BuildingsGrid" type="GridContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Buildings/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Glyphs" type="VBoxContainer" parent="ColumnsContainer/CenterColumn/TabContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+metadata/_tab_index = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Glyphs"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GlyphsGrid" type="GridContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Glyphs/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Rituals" type="VBoxContainer" parent="ColumnsContainer/CenterColumn/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Rituals"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RitualsGrid" type="GridContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Rituals/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Spells" type="VBoxContainer" parent="ColumnsContainer/CenterColumn/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Spells"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SpellsGrid" type="GridContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Spells/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Upgrades" type="VBoxContainer" parent="ColumnsContainer/CenterColumn/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 5
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Upgrades"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="UpgradesGrid" type="GridContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Upgrades/ScrollContainer"]
+layout_mode = 2
+
+[node name="Arcanum" type="VBoxContainer" parent="ColumnsContainer/CenterColumn/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 6
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Arcanum"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ArcanumGrid" type="VBoxContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Arcanum/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Debug" type="VBoxContainer" parent="ColumnsContainer/CenterColumn/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 7
+
+[node name="Save_Load" type="GridContainer" parent="ColumnsContainer/CenterColumn/TabContainer/Debug"]
+layout_mode = 2
+
+[node name="System" type="Control" parent="ColumnsContainer/CenterColumn/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 8
+
+[node name="SystemGrid" type="VBoxContainer" parent="ColumnsContainer/CenterColumn/TabContainer/System"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SaveButton" type="Button" parent="ColumnsContainer/CenterColumn/TabContainer/System/SystemGrid"]
+layout_mode = 2
+text = "Save Game"
+
+[node name="LoadButton" type="Button" parent="ColumnsContainer/CenterColumn/TabContainer/System/SystemGrid"]
+layout_mode = 2
+text = "Load Game"
+
+[node name="WipeSaveButton" type="Button" parent="ColumnsContainer/CenterColumn/TabContainer/System/SystemGrid"]
+layout_mode = 2
+text = "Wipe Save"
+
+[node name="RightColumn" type="VBoxContainer" parent="ColumnsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="LogScroll" type="ScrollContainer" parent="ColumnsContainer/RightColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LogList" type="VBoxContainer" parent="ColumnsContainer/RightColumn/LogScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LogLabel" type="Label" parent="ColumnsContainer/RightColumn/LogScroll/LogList"]
+layout_mode = 2
+text = "A new game begins..."
+autowrap_mode = 3
+autowrap_trim_flags = 0

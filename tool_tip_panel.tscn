@@ -1,0 +1,57 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjjsw8ius8fyw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ombbt"]
+bg_color = Color(0, 0, 0, 0.85882354)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_blend = true
+
+[sub_resource type="GDScript" id="GDScript_da2er"]
+script/source = "# TooltipPanel.gd - CORRECT SCRIPT
+extends PanelContainer
+
+@onready var name_label = $MarginContainer/VBoxContainer/NameLabel
+@onready var description_label = $MarginContainer/VBoxContainer/DescriptionLabel
+@onready var effects_label = $MarginContainer/VBoxContainer/EffectsLabel
+
+func show_tooltip_for(building_id):
+	var data = BuildingData.DATA[building_id]
+	name_label.text = data[\"name\"]
+	description_label.text = data[\"description\"]
+	var effects_string = \"Effects:\\n\"
+	if data.has(\"effects\"):
+		for effect in data[\"effects\"]:
+			var formatted_name = effect.replace(\"_\", \" \").capitalize()
+			var effect_value = data[\"effects\"][effect]
+			effects_string += \"- %s: %s\\n\" % [formatted_name, effect_value]
+	effects_label.text = effects_string
+	global_position = get_global_mouse_position() + Vector2(20, 20)
+	show()
+
+func hide_tooltip():
+	hide()
+"
+
+[node name="ToolTipPanel" type="PanelContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ombbt")
+script = SubResource("GDScript_da2er")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="DescriptionLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="EffectsLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2

@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3 uid="uid://dsb4q8n1r2vxj"]
+
+[ext_resource type="Script" uid="uid://cdrhrcq6mmjlr" path="res://BuildingRow.gd" id="1_87khs"]
+
+[node name="BuildingRow" type="HBoxContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 10
+script = ExtResource("1_87khs")
+
+[node name="BuildButton" type="Button" parent="."]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="InfoContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_constants/separation = 2
+
+[node name="NameLabel" type="Label" parent="InfoContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CostLabel" type="Label" parent="InfoContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.62354714, 0.6493332, 0.63913065, 1)
+
+[node name="ToggleButton" type="Button" parent="."]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+text = "Off"
+
+[node name="SellButton" type="Button" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Sell"
+
+[node name="AttuneButton" type="Button" parent="."]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+text = "Attune"
